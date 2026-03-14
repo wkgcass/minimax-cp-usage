@@ -1,0 +1,21 @@
+{
+  "name": "minimax-cp-usage",
+  "version": "1.0.0",
+  "description": "MiniMax coding plan usage CLI tool",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "minimax",
+    "cli",
+    "usage"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "chalk": "^5.6.2"
+  }
+}
