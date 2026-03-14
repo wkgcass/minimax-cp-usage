@@ -77,8 +77,7 @@ export function displayUsage(modelRemains, usedModels) {
   const remainingPercentage = (remaining / total) * 100;
   const usedPercentage = (used / total) * 100;
 
-  console.log(chalk.bold('当前使用'));
-  console.log(`${formatTime(start_time)} - ${formatTime(end_time)}`);
-  console.log(formatTimeRemaining(end_time));
+  console.log(chalk.bold(`当前使用: ${used}/${total}`));
+  console.log(`${formatTime(start_time)} - ${formatTime(end_time)} ${formatTimeRemaining(end_time)}`);
   console.log(createProgressBar(usedPercentage, remainingPercentage));
 }

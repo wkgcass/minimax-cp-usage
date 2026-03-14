@@ -8,7 +8,7 @@ A Node.js CLI tool for checking MiniMax coding plan usage. It queries the MiniMa
 
 ## Commands
 
-- `npm run` - Run the CLI tool
+- `npm start` or `npm run start` - Run the CLI tool
 
 ## Project Specification (from README.md)
 
@@ -21,13 +21,12 @@ A Node.js CLI tool for checking MiniMax coding plan usage. It queries the MiniMa
 
 ### Output Format
 ```
-当前使用
-${start_time}-${end_time}
-${}小时${}分钟后重置
---------------->------------------------------ ${}%
+当前使用: ${已使用}/${剩余}
+${开始时间，例如10:00} - ${结束时间，例如15:00} ${}小时${}分钟后重置
+███████░░░░░░░░░░░░░░░░░░░░░░░░░░░░ ${已使用}%
 ```
 
-- Progress bar: 50 characters wide
+- Progress bar: 30 characters wide
 - Refreshes every 10 seconds
 
 ### API Response Fields
@@ -41,5 +40,8 @@ The API returns duplicate data for multiple models - only one model being used n
 
 ## Implementation
 
-- `package.json` - Node.js project configuration
-- `src/index.js` - Main entry point implementing all functionality
+- `package.json` - Node.js project configuration (ES modules)
+- `src/index.js` - Main entry point, handles config loading and main loop
+- `src/config.js` - Reads API key and models from `~/.claude/settings.json`
+- `src/api.js` - Fetches usage data from MiniMax API with timeout and retry logic
+- `src/display.js` - Renders progress bar and usage information to console
